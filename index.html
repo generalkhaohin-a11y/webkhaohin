@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบการบันทึกการใช้แหล่งเรียนรู้ภายในโรงเรียนและการเข้าใช้ห้องปฏิบัติการ</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="ตราโรงเรียน.avif" alt="ตราโรงเรียนบ้านเขาหิน" class="logo-img" onerror="this.src='https://placehold.co/96x96/ec4899/ffffff?text=Logo'">
+            </div>
+            <div class="header-text">
+                <h1 class="header-title">ระบบการบันทึกการใช้แหล่งเรียนรู้ภายในโรงเรียนและการเข้าใช้ห้องปฏิบัติการ</h1>
+                <p class="header-subtitle">โรงเรียนบ้านเขาหิน(นิกรราษฎร์บำรุง) สำนักงานเขตพื้นที่การศึกษาประถมศึกษาชลบุรี เขต 3</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+        
+        <!-- Sidebar Menu (Ratio 2/7) -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="home-panel">
+                    <i data-lucide="home"></i>
+                    <span>หน้าหลัก</span>
+                </li>
+                <li class="menu-item" data-target="manage-panel">
+                    <i data-lucide="database"></i>
+                    <span>จัดการข้อมูล</span>
+                </li>
+                <li class="menu-item" data-target="report-panel">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>รายงานข้อมูล</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Content Area (Ratio 5/7) -->
+        <main class="content-area">
+            
+            <!-- Panel 1: หน้าหลัก (Home) -->
+            <section id="home-panel" class="panel-content active">
+                <!-- ระบบเข้าใช้ห้องปฏิบัติการ (ส่วนบน) -->
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i data-lucide="container"></i>
+                        <span>ระบบเข้าใช้ห้องปฏิบัติการ</span>
+                    </h2>
+                    <div class="item-grid" id="labs-grid">
+                        <!-- Dynamically populated from JS, showing 12 items, 4 per row -->
+                    </div>
+                </div>
+
+                <!-- ระบบเข้าใช้แหล่งเรียนรู้ภายในโรงเรียน (ส่วนล่าง) -->
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i data-lucide="map"></i>
+                        <span>ระบบเข้าใช้แหล่งเรียนรู้ภายในโรงเรียน</span>
+                    </h2>
+                    <div class="item-grid" id="resources-grid">
+                        <!-- Dynamically populated from JS, showing 6 items, 4 per row -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 2: จัดการข้อมูล (Manage Data) -->
+            <section id="manage-panel" class="panel-content">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i data-lucide="database"></i>
+                        <span>จัดการข้อมูลการเข้าใช้งาน</span>
+                    </h2>
+                    
+                    <div class="panel-header-actions">
+                        <div class="search-filter-box">
+                            <input type="text" id="search-input" class="form-control" placeholder="ค้นหาตามชื่อผู้เข้าใช้ หรือห้อง/แหล่งเรียนรู้...">
+                            <select id="filter-type" class="form-control" style="max-width: 180px;">
+                                <option value="">ทุกประเภทผู้ใช้</option>
+                                <option value="นักเรียน">นักเรียน</option>
+                                <option value="ครู-บุคลากร">ครู-บุคลากร</option>
+                                <option value="บุคคลภายนอก">บุคคลภายนอก</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="btn-export-csv" style="display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="download" style="width: 18px; height: 18px;"></i>
+                            <span>ส่งออกข้อมูล (CSV)</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>วัน-เวลา</th>
+                                    <th>ห้อง / แหล่งเรียนรู้</th>
+                                    <th>ผู้เข้าใช้</th>
+                                    <th>ประเภท</th>
+                                    <th>ชั้นเรียน/สังกัด</th>
+                                    <th>วัตถุประสงค์</th>
+                                    <th>จำนวน (คน)</th>
+                                    <th>การจัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-tbody">
+                                <!-- Dynamically populated from JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 3: รายงานข้อมูล (Data Report) -->
+            <section id="report-panel" class="panel-content">
+                <!-- Summary Cards Grid -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon blue">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div>
+                            <div class="summary-title">การเข้าใช้งานสะสม</div>
+                            <div class="summary-value" id="stat-total-use">0</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon pink">
+                            <i data-lucide="calendar"></i>
+                        </div>
+                        <div>
+                            <div class="summary-title">เข้าใช้งานวันนี้</div>
+                            <div class="summary-value" id="stat-today-use">0</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon purple">
+                            <i data-lucide="monitor"></i>
+                        </div>
+                        <div>
+                            <div class="summary-title">ห้องปฏิบัติการยอดนิยม</div>
+                            <div class="summary-value" id="stat-top-lab" style="font-size: 16px; font-weight: 600;">-</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon green">
+                            <i data-lucide="tree"></i>
+                        </div>
+                        <div>
+                            <div class="summary-title">แหล่งเรียนรู้ยอดนิยม</div>
+                            <div class="summary-value" id="stat-top-resource" style="font-size: 16px; font-weight: 600;">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Report Generator Card -->
+                <div class="section-card" style="margin-top: 24px;">
+                    <h3 class="section-title">
+                        <i data-lucide="file-text"></i>
+                        <span>ออกรายงานข้อมูลห้องปฏิบัติการ/แหล่งเรียนรู้ (PDF)</span>
+                    </h3>
+                    <div style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;">
+                        <div class="form-group" style="flex-grow: 1; margin-bottom: 0; min-width: 250px;">
+                            <label class="form-label" for="pdf-select-item">เลือกห้องปฏิบัติการ / แหล่งเรียนรู้</label>
+                            <select id="pdf-select-item" class="form-control">
+                                <option value="all">--- ทุกรายการทั้งหมด ---</option>
+                                <optgroup label="ห้องปฏิบัติการ">
+                                    <option value="ห้องคอมพิวเตอร์1">ห้องคอมพิวเตอร์ 1</option>
+                                    <option value="ห้องคอมพิวเตอร์2">ห้องคอมพิวเตอร์ 2</option>
+                                    <option value="ห้องปฏิบัติการวิทยาศาสตร์">ห้องปฏิบัติการวิทยาศาสตร์</option>
+                                    <option value="ห้องสมุด">ห้องสมุด</option>
+                                    <option value="ห้องภาษาอังกฤษ">ห้องภาษาอังกฤษ</option>
+                                    <option value="ห้องดนตรีไทย">ห้องดนตรีไทย</option>
+                                    <option value="ห้องศิลปะ">ห้องศิลปะ</option>
+                                    <option value="ห้องพระพุทธศาสนา">ห้องพระพุทธศาสนา</option>
+                                    <option value="ห้องดนตรีสากล">ห้องดนตรีสากล</option>
+                                    <option value="ห้องปฏิบัติการคณิตศาสตร์">ห้องปฏิบัติการคณิตศาสตร์</option>
+                                    <option value="ห้องนาฏศิลป์">ห้องนาฏศิลป์</option>
+                                    <option value="ห้องพยาบาล">ห้องพยาบาล</option>
+                                </optgroup>
+                                <optgroup label="แหล่งเรียนรู้ภายในโรงเรียน">
+                                    <option value="ป่าชุมชนโรงเรียนบ้านเขาหิน(นิกรราษฎร์บำรุง)">ป่าชุมชนโรงเรียนบ้านเขาหินฯ</option>
+                                    <option value="อาคารโดมเอนกประสงค์">อาคารโดมเอนกประสงค์</option>
+                                    <option value="ศูนย์เศรษฐกิจพอเพียง">ศูนย์เศรษฐกิจพอเพียง</option>
+                                    <option value="สวนสมุนไพร">สวนสมุนไพร</option>
+                                    <option value="ห้องประชุม">ห้องประชุม</option>
+                                    <option value="อื่นๆ">อื่นๆ</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; min-width: 150px;">
+                            <label class="form-label" for="pdf-start-date">ตั้งแต่วันที่</label>
+                            <input type="date" id="pdf-start-date" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; min-width: 150px;">
+                            <label class="form-label" for="pdf-end-date">ถึงวันที่</label>
+                            <input type="date" id="pdf-end-date" class="form-control">
+                        </div>
+                        <button class="btn btn-primary" id="btn-print-pdf" style="height: 48px; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="printer" style="width: 18px; height: 18px;"></i>
+                            <span>พิมพ์รายงาน / บันทึกเป็น PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title">สถิติการใช้งานแยกตามห้องปฏิบัติการ</h3>
+                        <canvas id="chart-labs"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3 class="chart-title">สถิติการใช้งานแยกตามแหล่งเรียนรู้</h3>
+                        <canvas id="chart-resources"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3 class="chart-title">สัดส่วนผู้เข้าใช้งานตามประเภท</h3>
+                        <canvas id="chart-user-types"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3 class="chart-title">แนวโน้มการใช้งาน 7 วันที่ผ่านมา</h3>
+                        <canvas id="chart-trend"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Form: บันทึกการเข้าใช้งาน -->
+    <div class="modal-overlay" id="record-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i data-lucide="pen-square"></i>
+                    <span>บันทึกการเข้าใช้: <span id="modal-target-name">...</span></span>
+                </h3>
+                <button class="modal-close" id="btn-close-modal">&times;</button>
+            </div>
+            <form id="record-form">
+                <div class="modal-body">
+                    <!-- Hidden field to keep track of the selected room/resource -->
+                    <input type="hidden" id="form-item-name" name="itemName">
+                    <input type="hidden" id="form-item-type" name="itemType"> <!-- "lab" or "resource" -->
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="form-date">วัน-เวลาเข้าใช้งาน</label>
+                            <input type="datetime-local" id="form-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-user-type">ประเภทผู้ใช้งาน</label>
+                            <select id="form-user-type" class="form-control" required>
+                                <option value="นักเรียน">นักเรียน</option>
+                                <option value="ครู-บุคลากร">ครู-บุคลากร</option>
+                                <option value="บุคคลภายนอก">บุคคลภายนอก</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="form-name">ชื่อ-นามสกุล ผู้เข้าใช้</label>
+                        <input type="text" id="form-name" class="form-control" placeholder="ระบุชื่อ-นามสกุล หรือชื่อตัวแทนกลุ่ม" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" id="label-class-dept" for="form-class-dept">ระดับชั้น / สังกัด</label>
+                            <input type="text" id="form-class-dept" class="form-control" placeholder="เช่น ม.3/1 หรือ กลุ่มสาระฯ" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-amount">จำนวนผู้ใช้งาน (คน)</label>
+                            <input type="number" id="form-amount" class="form-control" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="form-purpose">วัตถุประสงค์การใช้</label>
+                        <input type="text" id="form-purpose" class="form-control" placeholder="ระบุการเรียนรายวิชา ค้นคว้า ทำกิจกรรม หรืออื่นๆ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="form-phone">เบอร์โทรศัพท์ติดต่อ (ถ้ามี)</label>
+                        <input type="tel" id="form-phone" class="form-control" placeholder="ระบุเบอร์โทรศัพท์ติดต่อเพื่อความปลอดภัย">
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div class="toast-notification" id="toast-success">
+        <i data-lucide="check-circle-2"></i>
+        <span>บันทึกข้อมูลสำเร็จเรียบร้อยแล้ว</span>
+    </div>
+
+    <!-- JS Logic File -->
+    <script src="app.js"></script>
+</body>
+</html>
